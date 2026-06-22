@@ -28,13 +28,13 @@ function App() {
       <MainLayout isNavigating={isNavigating || loading}>
         <HeroSection onRefresh={() => handleFilterUpdate('ALL')} />
 
-        <section className="py-10 border-y border-white/5">
-          <h2 className="hud-label text-xs text-slate-500 mb-6">Engine Core Stack Components</h2>
-          <div className="flex flex-wrap gap-3">
+        <section className="py-8 sm:py-10 border-y border-white/5">
+          <h2 className="hud-label text-[10px] sm:text-xs text-slate-500 mb-5 sm:mb-6">Engine Core Stack Components</h2>
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
             {data.skills.map((skill, index) => (
               <span
                 key={index}
-                className="px-4 py-2 rounded-xl text-sm font-medium glass-panel bg-space-900/20 text-slate-300 hover:text-hud-cyan hover:border-hud-cyan/30 transition-colors duration-300"
+                className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium glass-panel bg-space-900/20 text-slate-300 hover:text-hud-cyan hover:border-hud-cyan/30 transition-colors duration-300"
               >
                 {skill}
               </span>
