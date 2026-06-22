@@ -2,13 +2,16 @@ import React from 'react';
 
 export const NeumorphicButton = ({ variant = 'flat', children, className = '', ...props }) => {
   return (
-    <button 
-      className={`px-6 py-3 rounded-xl font-medium tracking-wide transition-all duration-200 active:scale-[0.98]
-        ${variant === 'flat' ? 'shadow-neumorphic-flat bg-space-900 text-slate-200 hover:text-white' : 'shadow-neumorphic-inset bg-space-950 text-nebula-cyan'}
+    <button
+      className={`relative px-6 py-3 rounded-xl font-medium tracking-wide transition-all duration-200 active:scale-[0.97] overflow-hidden group
+        ${variant === 'flat'
+          ? 'shadow-neu-flat bg-space-900 text-slate-200 hover:text-white'
+          : 'shadow-neu-inset bg-space-950 text-hud-cyan'}
         ${className}`}
       {...props}
     >
-      {children}
+      <span className="relative z-10">{children}</span>
+      <span className="absolute inset-0 bg-hud-cyan/0 group-hover:bg-hud-cyan/5 transition-colors duration-300" />
     </button>
   );
 };
