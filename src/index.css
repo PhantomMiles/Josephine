@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Tailwind Core Injections */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root-level configuration blocks keep standard linters completely silent */
+:root {
+  --space-void: #030014;
+  --cosmic-glow: rgba(127, 0, 255, 0.15);
+  --glass-bg: rgba(15, 12, 49, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Base DOM Overrides */
+body {
+  background-color: var(--space-void);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #f1f5f9; /* slate-100 fallback */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism Structural Core Primitives */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-glow {
+  box-shadow: 0 0 40px var(--cosmic-glow);
+}
