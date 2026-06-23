@@ -19,7 +19,7 @@ export const MainLayout = ({ children, isNavigating }) => {
   const [navOpen, setNavOpen] = useState(false);
 
   return (
-    <div className="min-h-screen relative bg-space-950">
+    <div className="min-h-screen relative bg-space-950 overflow-x-hidden">
       <ProgressIndicator active={isNavigating} />
       <MobileNav open={navOpen} onClose={() => setNavOpen(false)} />
 
