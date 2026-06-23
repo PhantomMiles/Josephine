@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
+import { faXmark, faHome, faCode, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const LINKS = [
-  { href: '#home', label: 'Home', icon: 'fa-solid fa-house' },
-  { href: '#projects', label: 'Projects', icon: 'fa-solid fa-diagram-project' },
-  { href: '#matrix', label: 'Credentials', icon: 'fa-solid fa-graduation-cap' },
+  { href: '#home', label: 'Home', icon: faHome },
+  { href: '#projects', label: 'Projects', icon: faCode },
+  { href: '#matrix', label: 'Credentials', icon: faGraduationCap },
 ];
 
 export const MobileNav = ({ open, onClose }) => {
@@ -36,13 +38,12 @@ export const MobileNav = ({ open, onClose }) => {
         <div className="hud-scan-overlay opacity-50" />
 
         <div className="flex items-center justify-between px-5 h-16 border-b border-white/5">
-          <span className="hud-label text-[10px] text-hud-cyan/70">NAV_MATRIX</span>
           <button
             onClick={onClose}
             aria-label="Close menu"
-            className="w-9 h-9 rounded-lg shadow-neu-inset bg-space-950 flex items-center justify-center text-slate-400 hover:text-hud-cyan transition-colors"
+            className="w-9 h-9 rounded-lg shadow-neu-inset bg-space-950 flex items-center justify-center text-white-400 hover:text-hud-cyan transition-colors"
           >
-            <i className="fa-solid fa-xmark text-base" aria-hidden="true" />
+            <FontAwesomeIcon icon={faXmark} className="text-sm" aria-hidden="true" />
           </button>
         </div>
 
@@ -55,7 +56,7 @@ export const MobileNav = ({ open, onClose }) => {
                 className="flex items-center gap-3 px-4 py-3.5 rounded-xl hud-frame glass-panel text-slate-300 hover:text-hud-cyan hover:border-hud-cyan/30 transition-colors duration-200"
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
-                <i className={`${link.icon} text-sm w-4 text-hud-cyan/70`} aria-hidden="true" />
+                <FontAwesomeIcon icon={link.icon} className="text-sm w-4 text-hud-cyan/70" aria-hidden="true" />
                 <span className="hud-label text-[12px]">{link.label}</span>
               </a>
             </li>

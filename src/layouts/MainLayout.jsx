@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ProgressIndicator } from '../components/ui/ProgressIndicator';
 import { MobileNav } from '../components/MobileNav';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const useClock = () => {
   const [time, setTime] = useState(new Date());
@@ -43,7 +45,7 @@ export const MainLayout = ({ children, isNavigating }) => {
             JOSEPHINE
           </div>
 
-          <nav className="hidden md:flex gap-8 text-sm font-medium text-slate-400 hud-label text-[11px]">
+          <nav className="hidden md:flex gap-8 text-sm font-medium text-slate-400 hud-label  text-[11px]">
             <a href="#home" className="hover:text-hud-cyan transition-colors">Home</a>
             <a href="#projects" className="hover:text-hud-cyan transition-colors">Projects</a>
             <a href="#matrix" className="hover:text-hud-cyan transition-colors">Credentials</a>
@@ -56,7 +58,7 @@ export const MainLayout = ({ children, isNavigating }) => {
             aria-controls="mobile-nav-drawer"
             className="md:hidden w-10 h-10 rounded-lg shadow-neu-flat-sm bg-space-900 flex items-center justify-center text-slate-300 hover:text-hud-cyan transition-colors active:scale-95"
           >
-            <i className="fa-solid fa-bars-staggered text-base" aria-hidden="true" />
+           <FontAwesomeIcon icon={faBars} />
           </button>
         </div>
       </header>
