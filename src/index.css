@@ -5,9 +5,9 @@
 
 :root {
   --space-void: #030014;
-  --cosmic-glow: rgba(94, 234, 212, 0.12);
+  --cosmic-glow: rgba(139, 92, 246, 0.12);
   --glass-bg: rgba(15, 12, 49, 0.42);
-  --glass-border: rgba(94, 234, 212, 0.14);
+  --glass-border: rgba(139, 92, 246, 0.14);
   --hairline: rgba(255, 255, 255, 0.06);
 }
 
@@ -30,18 +30,9 @@ body {
 }
 
 ::selection {
-  background: rgba(94, 234, 212, 0.25);
+  background: rgba(139, 92, 246, 0.25);
   color: #fff;
 }
-
-/* @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-} */
 
 /* viewport-width ambient elements must never expand scrollable area */
 .ambient-glow {
@@ -52,7 +43,7 @@ body {
 .eyebrow {
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.05em;
-  color: #5eead4;
+  color: #a78bfa;
 }
 
 .eyebrow::before {
@@ -69,7 +60,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 30s linear infinite;
 }
 
 .marquee-track:hover {
@@ -98,14 +89,14 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(94, 234, 212, 0.07) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgba(139, 92, 246, 0.07) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: shimmer 1.8s infinite linear;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #5eead4;
+  outline: 2px solid #a78bfa;
   outline-offset: 2px;
 }
 
@@ -117,3 +108,90 @@ button:focus-visible {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* ===== Floating Nav Dock ===== */
+.nav-dock {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(13, 10, 35, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nav-dock.hidden-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(12px);
+}
+
+.nav-dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  color: rgba(241, 240, 245, 0.55);
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-dock-item:hover,
+.nav-dock-item.active {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+  box-shadow: 0 0 16px rgba(167, 139, 250, 0.2);
+}
+
+/* ===== Tech icon marquee pill ===== */
+.tech-icon-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  background: rgba(167, 139, 250, 0.04);
+  color: rgba(241, 240, 245, 0.7);
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.tech-icon-pill:hover {
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.08);
+}
+
+.tech-icon-pill svg,
+.tech-icon-pill i {
+  font-size: 1.1rem;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+

@@ -21,15 +21,18 @@ export default {
           500: "#7a7690",
         },
         accent: {
-          DEFAULT: "#5eead4",
-          dim: "#2dd4bf",
+          // Outer space violet — replaces teal
+          DEFAULT: "#a78bfa",
+          dim: "#8b5cf6",
+          bright: "#c4b5fd",
         },
       },
       boxShadow: {
         "card-flat": "0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 40px -24px rgba(0,0,0,0.6)",
+        "glow-violet": "0 0 20px rgba(167,139,250,0.35)",
       },
       animation: {
-        marquee: "marquee 28s linear infinite",
+        marquee: "marquee 30s linear infinite",
         "fade-up": "fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards",
         indeterminate: "indeterminate 1.6s infinite cubic-bezier(0.4,0,0.2,1)",
         shimmer: "shimmer 1.8s infinite linear",

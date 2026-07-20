@@ -68,7 +68,7 @@ export const ProjectsSection = ({ loading, projects, activeFilter, onFilterChang
                 key={filter}
                 onClick={() => onFilterChange(filter)}
                 className={`px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap transition-colors
-                  ${activeFilter === filter ? 'bg-accent text-space-950' : 'border hairline text-ink-400 hover:text-ink-100'}`}
+                  ${activeFilter === filter ? 'bg-accent text-white' : 'border hairline text-ink-400 hover:text-ink-100'}`}
               >
                 {filter === 'ALL' ? 'All' : statusLabel(filter)}
               </button>

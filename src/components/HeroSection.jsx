@@ -2,7 +2,7 @@ import React from 'react';
 
 export const HeroSection = () => {
   return (
-    <section id="home" className="px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 max-w-6xl mx-auto overflow-x-hidden">
+    <section id="home" className="px-5 sm:px-8 pt-24 sm:pt-32 pb-12 sm:pb-16 max-w-6xl mx-auto overflow-x-hidden">
       {/* Grid Layout: Stacks on mobile, splits into 2 columns on medium screens */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-center">
         
@@ -25,7 +25,7 @@ export const HeroSection = () => {
           <div className="flex flex-wrap gap-4 mt-8">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-accent text-space-950 font-medium text-sm hover:bg-accent-dim transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-accent text-white font-medium text-sm hover:bg-accent-dim hover:shadow-glow-violet transition-all"
             >
               View my work
               <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
