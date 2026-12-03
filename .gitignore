@@ -27,3 +27,6 @@ dist-ssr
 *.sw?
 
 /src/generated/prisma
+
+.vercel
+.env*

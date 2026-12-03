@@ -61,6 +61,23 @@ export const data = {
     { name: 'Enugu State University Hackathon', role: 'Frontend Developer', timeline: '2024' },
     { name: 'Design Thinking Challenge', role: 'Full-stack Software Engineer', timeline: '2024' },
   ],
+  certifications: [
+    {
+      issuer: 'BeTechified',
+      date: 'November 14, 2026',
+      title: 'Product Design Program',
+      summary: '16-week program covering user research, wireframing, prototyping, usability testing, design thinking, and interface design.',
+      pdf: '/certificates/product-design-betechified.pdf',
+    },
+    {
+      issuer: 'Coursera · Google Cloud Training',
+      date: 'December 31, 2025',
+      title: 'Google Cloud AI Infrastructure',
+      summary: 'Three-course specialization on AI infrastructure, GPUs and TPUs, and deploying and optimizing AI workloads.',
+      pdf: '/certificates/google-cloud-ai-infrastructure-coursera.pdf',
+      verify: 'https://coursera.org/verify/specialization/57HVCXRQBBYV',
+    },
+  ],
   skills: ['React', 'Node.js', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Prisma', 'Git'],
   degrees: [
     { institution: 'Godfrey Okoye University', credential: 'B.Sc. in Computer Science', status: 'VERIFIED' },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Code2, Globe2, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, Download, Globe2, Menu, X } from 'lucide-react';
 import { data } from './utils/data';
 import { InquiryForm, SignIn, Workspace } from './Workspace';
 
@@ -64,6 +64,7 @@ function Portfolio() {
         <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
         <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
         <a href="#services" onClick={() => setMenuOpen(false)}>What I do</a>
+        <a href="#credentials" onClick={() => setMenuOpen(false)}>Credentials</a>
         <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
       </nav>
     </header>
@@ -121,6 +122,17 @@ function Portfolio() {
           {data.degrees.map((degree) => <article className="experience-item" key={degree.credential}><span className="experience-type">Education</span><div><h3>{degree.credential}</h3><p>{degree.institution}</p></div><span className="experience-date">{degree.status === 'IN PROGRESS' ? 'In progress' : 'Verified'}</span></article>)}
           {data.hackathons.map((item) => <article className="experience-item" key={item.name}><span className="experience-type">Collaboration</span><div><h3>{item.name}</h3><p>{item.role}</p></div><span className="experience-date">{item.timeline}</span></article>)}
         </div></div>
+      </section>
+
+      <section id="credentials" className="credentials-section wrap section-pad">
+        <div className="section-heading" data-reveal><div><p className="kicker">Selected credentials</p><h2>Learning put into practice<span className="heading-period">.</span></h2></div><p className="section-aside">A couple of recent programs that sharpen my product design and cloud AI infrastructure work.</p></div>
+        <div className="credential-grid">
+          {data.certifications.map((credential) => <article className="credential-card" data-reveal key={credential.title}>
+            <div className="credential-card-top"><span>{credential.issuer}</span><span>{credential.date}</span></div>
+            <div><h3>{credential.title}</h3><p>{credential.summary}</p></div>
+            <div className="credential-actions"><a href={credential.pdf} download><Download size={15} /> Download certificate</a>{credential.verify && <a href={credential.verify} target="_blank" rel="noreferrer">Verify credential <ArrowUpRight size={14} /></a>}</div>
+          </article>)}
+        </div>
       </section>
 
       <section id="contact" className="contact-section wrap section-pad" data-reveal><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-grid"><InquiryForm /><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
