@@ -108,7 +108,7 @@ function Portfolio() {
   }, []);
   return <div className="portfolio-shell">
     <header className="site-nav wrap">
-      <a href="#top" className="wordmark" aria-label="Ifunanyachukwu Benedicta Josephine Elonye home"><span className="wordmark-mark"><img src="/josephine-mark.png" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Benedicta<br />Josephine Elonye</span></a>
+      <a href="#top" className="wordmark" aria-label="Ifunanyachukwu Elonye home"><span className="wordmark-mark"><img src="/ifelonye-mark.svg" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Elonye</span></a>
       <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
         <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
@@ -189,7 +189,7 @@ function Portfolio() {
 
       <section id="contact" className="contact-section wrap section-pad" data-reveal><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-grid"><InquiryForm /><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
     </main>
-    <footer className="site-footer wrap"><a href="#top" className="wordmark" aria-label="Ifunanyachukwu Benedicta Josephine Elonye home"><span className="wordmark-mark"><img src="/josephine-mark.png" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Benedicta<br />Josephine Elonye</span></a><span>© {new Date().getFullYear()} Josephine Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a></div></footer>
+    <footer className="site-footer wrap"><a href="#top" className="wordmark" aria-label="Ifunanyachukwu Elonye home"><span className="wordmark-mark"><img src="/ifelonye-mark.svg" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Elonye</span></a><span>© {new Date().getFullYear()} Ifunanyachukwu Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a></div></footer>
   </div>;
 }
 
