@@ -572,9 +572,16 @@ body { background: #0b0f14; color: #e9edf4; }
   .portrait-wrap { width: min(100%, 430px); height: 480px; }
 }
 @media (max-width: 760px) {
-  .hero-copy h1, .hero-copy .hero-intro { text-align: justify; }
+  .hero-copy h1, .hero-copy .hero-intro { text-align: left; text-align-last: auto; }
   .portrait-wrap { width: min(100%, 390px); height: 420px; justify-self: center; }
   .portrait-frame { top: 0; right: -2%; width: 100%; height: 100%; }
   .wordmark-mark { width: 36px; height: 36px; }
   .wordmark-name { font-size: 9px; }
 }
+.hero-copy h1, .hero-copy .hero-intro { text-align: left; text-align-last: auto; }
+.hero-motion-ready:not(.hero-motion-loaded) .hero-copy-inner { opacity: 0; transform: translate3d(36px, 0, 0); }
+.hero-motion-ready:not(.hero-motion-loaded) .portrait-frame { opacity: 0; transform: translate3d(-36px, 0, 0); }
+.hero-motion-loading.hero-motion-loaded .hero-copy-inner,
+.hero-motion-loading.hero-motion-loaded .portrait-frame { transition: transform .92s cubic-bezier(.2,.75,.2,1), opacity .72s ease; }
+.hero-motion-loaded .hero-copy-inner { opacity: 1; transform: translate3d(var(--hero-copy-shift, 0px), 0, 0); }
+.hero-motion-loaded .portrait-frame { opacity: 1; transform: translate3d(var(--hero-image-shift, 0px), 0, 0); }

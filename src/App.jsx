@@ -39,6 +39,45 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
+    const hero = document.querySelector('.hero');
+    const image = hero?.querySelector('.portrait-frame img');
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    hero.classList.add('hero-motion-ready', 'hero-motion-loading');
+    const revealHero = () => {
+      requestAnimationFrame(() => hero.classList.add('hero-motion-loaded'));
+      window.setTimeout(() => hero.classList.remove('hero-motion-loading'), 1100);
+    };
+    const onLoad = async () => {
+      try { await image?.decode(); } catch { /* Keep the hero motion if the image decoder is unavailable. */ }
+      revealHero();
+    };
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+
+    let frame = 0;
+    const updateSpread = () => {
+      frame = 0;
+      const top = hero.getBoundingClientRect().top + window.scrollY;
+      const progress = Math.max(0, Math.min(1, (window.scrollY - top) / Math.max(hero.offsetHeight * 0.72, 1)));
+      const spread = progress * (window.innerWidth <= 760 ? 24 : 72);
+      hero.style.setProperty('--hero-copy-shift', `${(-spread).toFixed(1)}px`);
+      hero.style.setProperty('--hero-image-shift', `${spread.toFixed(1)}px`);
+    };
+    const scheduleSpread = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateSpread);
+    };
+    window.addEventListener('scroll', scheduleSpread, { passive: true });
+    window.addEventListener('resize', scheduleSpread);
+    scheduleSpread();
+    return () => {
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('scroll', scheduleSpread);
+      window.removeEventListener('resize', scheduleSpread);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const layers = document.querySelectorAll('[data-parallax]');
     if (!layers.length) return;
@@ -83,11 +122,13 @@ function Portfolio() {
     <main id="top">
       <section className="hero wrap">
         <div className="hero-copy" data-reveal>
-          <h1>I build digital products that feel <em>clear, capable, and human.</em></h1>
-          <p className="hero-intro">I’m Josephine, a software engineer focused on thoughtful frontend experiences and full-stack web products.</p>
-          <div className="availability"><span className="availability-dot" /> Enugu, Nigeria <span className="availability-divider">/</span> Open to select projects</div>
-          <div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <ArrowRight size={16} /></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={15} /></a></div>
-          <div className="hero-footnote"><span>PRODUCT THINKING</span><span>INTERFACE DESIGN</span><span>FRONTEND ENGINEERING</span></div>
+          <div className="hero-copy-inner">
+            <h1>I design and build digital products that feel <em>clear, capable, and human.</em></h1>
+            <p className="hero-intro">I’m Josephine, a software engineer focused on thoughtful frontend experiences and full-stack web products.</p>
+            <div className="availability"><span className="availability-dot" /> Enugu, Nigeria <span className="availability-divider">/</span> Open to select projects</div>
+            <div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <ArrowRight size={16} /></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={15} /></a></div>
+            <div className="hero-footnote"><span>PRODUCT THINKING</span><span>INTERFACE DESIGN</span><span>FRONTEND ENGINEERING</span></div>
+          </div>
         </div>
         <div className="portrait-wrap" data-reveal>
           <div className="portrait-frame"><img data-parallax data-parallax-speed="36" src="/josephine-cutout.png" alt="Josephine Elonye" /></div>
