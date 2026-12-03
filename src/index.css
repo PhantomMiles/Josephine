@@ -682,3 +682,7 @@ html, body { background: #f8f7f2; color: #16263f; }
 .dashboard-shell .toast { background: #fffefa; border-color: #d9e0e9; color: #233b60; }
 .dashboard-shell .modal-form input, .dashboard-shell .topbar-search { color: #16263f; background: #fffefa; border-color: #cfd9e6; }
 .wordmark-name { color: #16263f; }
+.back-to-top { position: fixed; z-index: 45; right: 28px; bottom: 26px; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; border: 1px solid #16263f; border-radius: 999px; padding: 0 16px; background: #16263f; color: #f8f7f2; box-shadow: 0 10px 28px #16263f26; cursor: pointer; font-size: 11px; font-weight: 700; animation: back-to-top-in .28s ease both; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.back-to-top:hover { background: #f8f7f2; color: #16263f; transform: translateY(-2px); }
+@keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) { .back-to-top { right: 17px; bottom: 17px; min-height: 42px; padding-inline: 13px; } }

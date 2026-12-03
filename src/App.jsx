@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGitAlt, faJs, faNodeJs, faReact, faTailwindCss, faTypescript } from '@fortawesome/free-brands-svg-icons';
-import { ArrowRight, ArrowUpRight, Code2, Database, Download, Globe2, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, ArrowUpRight, Code2, Database, Download, Globe2, Menu, X } from 'lucide-react';
 import { data } from './utils/data';
 import { InquiryForm, SignIn, Workspace } from './Workspace';
 
@@ -16,6 +16,13 @@ const skillBrands = {
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  useEffect(() => {
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 420);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, []);
   useEffect(() => {
     const shell = document.querySelector('.portfolio-shell');
     const targets = shell?.querySelectorAll('[data-reveal]') ?? [];
@@ -190,6 +197,7 @@ function Portfolio() {
       <section id="contact" className="contact-section wrap section-pad" data-reveal><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-grid"><InquiryForm /><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
     </main>
     <footer className="site-footer wrap"><a href="#top" className="wordmark" aria-label="Ifunanyachukwu Elonye home"><span className="wordmark-mark"><img src="/ifelonye-mark.svg" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Elonye</span></a><span>© {new Date().getFullYear()} Ifunanyachukwu Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a></div></footer>
+    {showBackToTop && <button className="back-to-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><ArrowUp size={17} /><span>Back to top</span></button>}
   </div>;
 }
 
