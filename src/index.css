@@ -34,6 +34,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
 .section-pad { padding-block: 112px; }
 .portfolio-shell { overflow: clip; }
+.motion-ready [data-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .58s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms), transform .58s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); will-change: opacity, transform; }
+.motion-ready [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 .site-nav { height: 84px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 700; letter-spacing: -.03em; }
 .wordmark-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #f7f6f1; background: var(--green-dark); border-radius: 50%; font-family: var(--serif); font-size: 18px; font-weight: 400; }

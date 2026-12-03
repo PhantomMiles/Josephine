@@ -67,6 +67,28 @@ function RouteLink({ href, children, className = '', onClick }) {
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const shell = document.querySelector('.portfolio-shell');
+    const targets = shell?.querySelectorAll('[data-reveal]') ?? [];
+    if (!shell || !targets.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    targets.forEach((target, index) => {
+      target.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 85}ms`);
+      observer.observe(target);
+    });
+    shell.classList.add('motion-ready');
+    return () => observer.disconnect();
+  }, []);
   return <div className="portfolio-shell">
     <header className="site-nav wrap">
       <a href="#top" className="wordmark" aria-label="Josephine Elonye home"><span className="wordmark-mark">J</span><span>Josephine Elonye</span></a>
@@ -82,14 +104,14 @@ function Portfolio() {
 
     <main id="top">
       <section className="hero wrap">
-        <div className="hero-copy">
+        <div className="hero-copy" data-reveal>
           <div className="availability"><span className="availability-dot" /> Enugu, Nigeria <span className="availability-divider">/</span> Open to select projects</div>
           <h1>I build digital products that feel <em>clear, capable, and human.</em></h1>
           <p className="hero-intro">I’m Josephine, a software engineer focused on thoughtful frontend experiences and full-stack web products.</p>
           <div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <ArrowRight size={16} /></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={15} /></a></div>
           <div className="hero-footnote"><span>PRODUCT THINKING</span><span>INTERFACE DESIGN</span><span>FRONTEND ENGINEERING</span></div>
         </div>
-        <div className="portrait-wrap">
+        <div className="portrait-wrap" data-reveal>
           <div className="portrait-frame"><img src="/josephine.jpg" alt="Josephine Elonye" /></div>
           <div className="portrait-note"><span className="note-star">✳</span><div><strong>Thoughtful by design.</strong><span>Practical down to the details.</span></div></div>
           <span className="portrait-index">01 — 04</span>
@@ -99,9 +121,9 @@ function Portfolio() {
       <div className="section-rule wrap"><span>Selected work</span><span>2024 — 2026</span></div>
 
       <section id="work" className="work-section wrap section-pad">
-        <div className="section-heading"><div><p className="kicker">A few things I’ve worked on</p><h2>Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">A mix of commerce, education, property, and wellbeing products.</p></div>
+        <div className="section-heading" data-reveal><div><p className="kicker">A few things I’ve worked on</p><h2>Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">A mix of commerce, education, property, and wellbeing products.</p></div>
         <div className="project-grid">
-          {data.projects.map((project, index) => <article className={`project-card project-tone-${index % 4}`} key={project.title}>
+          {data.projects.map((project, index) => <article className={`project-card project-tone-${index % 4}`} data-reveal key={project.title}>
             <div className="project-art" aria-hidden="true"><div className="art-window"><div className="art-window-bar"><i /><i /><i /><span>{['Storefront', 'Property search', 'Learning space', 'Farmers market', 'Property tools', 'Wellbeing'][index]}</span></div><div className="art-window-body"><b>{['Find what you need.', 'A place to call home.', 'Learn by doing.', 'From farm to table.', 'Manage with clarity.', 'Care that connects.'][index]}</b><div className="art-lines"><i /><i /><i /></div><div className="art-tiles"><i /><i /><i /></div></div></div><span className="project-number">0{index + 1}</span></div>
             <div className="project-meta"><div><span className="project-category">{project.category === 'web' ? 'Web experience' : 'Product engineering'}</span><h3>{project.title}</h3></div><a href={project.link === '#' ? undefined : project.link} aria-label={`Open ${project.title}`} aria-disabled={project.link === '#'} target={project.link === '#' ? undefined : '_blank'} rel="noreferrer" className="project-open"><ArrowUpRight size={18} /></a></div>
             <p className="project-description">{project.shortDesc}</p>
@@ -113,31 +135,31 @@ function Portfolio() {
 
       <section id="about" className="about-section">
         <div className="wrap about-grid section-pad">
-          <div><p className="kicker">A little about me</p><h2>Good work starts with <em>good questions.</em></h2></div>
-          <div className="about-copy"><p>I like untangling complex requirements and turning them into interfaces people can use without a manual. My work spans product UI, frontend engineering, and the systems that make a product reliable.</p><p>I’m based in Enugu and work with teams that value clear communication, careful execution, and a useful result.</p><div className="about-location"><Globe2 size={16} /> Enugu, Nigeria <span>·</span> Working remotely</div></div>
+          <div data-reveal><p className="kicker">A little about me</p><h2>Good work starts with <em>good questions.</em></h2></div>
+          <div className="about-copy" data-reveal><p>I like untangling complex requirements and turning them into interfaces people can use without a manual. My work spans product UI, frontend engineering, and the systems that make a product reliable.</p><p>I’m based in Enugu and work with teams that value clear communication, careful execution, and a useful result.</p><div className="about-location"><Globe2 size={16} /> Enugu, Nigeria <span>·</span> Working remotely</div></div>
         </div>
       </section>
 
       <section id="services" className="services-section wrap section-pad">
-        <div className="section-heading"><div><p className="kicker">Ways I can help</p><h2>Make the next step<br />feel straightforward<span className="heading-period">.</span></h2></div><p className="section-aside">From the first conversation to a careful handoff.</p></div>
+        <div className="section-heading" data-reveal><div><p className="kicker">Ways I can help</p><h2>Make the next step<br />feel straightforward<span className="heading-period">.</span></h2></div><p className="section-aside">From the first conversation to a careful handoff.</p></div>
         <div className="service-list">
           {[
             ['01', 'Product interfaces', 'Accessible, responsive web experiences with a clear path through each task.'],
             ['02', 'Frontend engineering', 'Component systems and production-ready React interfaces that are easy to maintain.'],
             ['03', 'Full-stack delivery', 'Connected web products, APIs, and data flows built around the real workflow.'],
-          ].map(([number, title, copy]) => <article className="service-row" key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight size={18} /></article>)}
+          ].map(([number, title, copy]) => <article className="service-row" data-reveal key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight size={18} /></article>)}
         </div>
         <div className="toolkit"><span className="kicker">Tools I work with</span><div>{data.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div>
       </section>
 
       <section className="experience-section">
-        <div className="wrap experience-grid section-pad"><div><p className="kicker">Learning & practice</p><h2>Built through study,<br />practice, and collaboration.</h2></div><div className="experience-items">
+        <div className="wrap experience-grid section-pad"><div data-reveal><p className="kicker">Learning & practice</p><h2>Built through study,<br />practice, and collaboration.</h2></div><div className="experience-items" data-reveal>
           {data.degrees.map((degree) => <article className="experience-item" key={degree.credential}><span className="experience-type">Education</span><div><h3>{degree.credential}</h3><p>{degree.institution}</p></div><span className="experience-date">{degree.status === 'IN PROGRESS' ? 'In progress' : 'Verified'}</span></article>)}
           {data.hackathons.map((item) => <article className="experience-item" key={item.name}><span className="experience-type">Collaboration</span><div><h3>{item.name}</h3><p>{item.role}</p></div><span className="experience-date">{item.timeline}</span></article>)}
         </div></div>
       </section>
 
-      <section id="contact" className="contact-section wrap section-pad"><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-actions"><a className="button button-dark" href="mailto:hello@josephineelonye.dev">Send a project inquiry <Mail size={16} /></a><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
+      <section id="contact" className="contact-section wrap section-pad" data-reveal><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-actions"><a className="button button-dark" href="mailto:hello@josephineelonye.dev">Send a project inquiry <Mail size={16} /></a><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
     </main>
     <footer className="site-footer wrap"><a href="#top" className="wordmark"><span className="wordmark-mark">J</span><span>Josephine Elonye</span></a><span>© {new Date().getFullYear()} Josephine Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a><RouteLink href="/dashboard">Workspace</RouteLink></div></footer>
   </div>;
