@@ -89,6 +89,35 @@ function Portfolio() {
     shell.classList.add('motion-ready');
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layers = document.querySelectorAll('[data-parallax]');
+    if (!layers.length) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const viewportHeight = window.innerHeight || 1;
+      layers.forEach((layer) => {
+        const bounds = layer.getBoundingClientRect();
+        if (bounds.bottom < 0 || bounds.top > viewportHeight) return;
+        const distanceFromCenter = (bounds.top + bounds.height / 2 - viewportHeight / 2) / (viewportHeight / 2);
+        const speed = Number(layer.dataset.parallaxSpeed || 28);
+        const offset = Math.max(-speed, Math.min(speed, -distanceFromCenter * speed));
+        layer.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+      });
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   return <div className="portfolio-shell">
     <header className="site-nav wrap">
       <a href="#top" className="wordmark" aria-label="Josephine Elonye home"><span className="wordmark-mark">J</span><span>Josephine Elonye</span></a>
@@ -112,7 +141,7 @@ function Portfolio() {
           <div className="hero-footnote"><span>PRODUCT THINKING</span><span>INTERFACE DESIGN</span><span>FRONTEND ENGINEERING</span></div>
         </div>
         <div className="portrait-wrap" data-reveal>
-          <div className="portrait-frame"><img src="/josephine.jpg" alt="Josephine Elonye" /></div>
+          <div className="portrait-frame"><img data-parallax data-parallax-speed="36" src="/josephine.jpg" alt="Josephine Elonye" /></div>
           <div className="portrait-note"><span className="note-star">✳</span><div><strong>Thoughtful by design.</strong><span>Practical down to the details.</span></div></div>
           <span className="portrait-index">01 — 04</span>
         </div>
@@ -124,7 +153,7 @@ function Portfolio() {
         <div className="section-heading" data-reveal><div><p className="kicker">A few things I’ve worked on</p><h2>Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">A mix of commerce, education, property, and wellbeing products.</p></div>
         <div className="project-grid">
           {data.projects.map((project, index) => <article className={`project-card project-tone-${index % 4}`} data-reveal key={project.title}>
-            <div className="project-art" aria-hidden="true"><div className="art-window"><div className="art-window-bar"><i /><i /><i /><span>{['Storefront', 'Property search', 'Learning space', 'Farmers market', 'Property tools', 'Wellbeing'][index]}</span></div><div className="art-window-body"><b>{['Find what you need.', 'A place to call home.', 'Learn by doing.', 'From farm to table.', 'Manage with clarity.', 'Care that connects.'][index]}</b><div className="art-lines"><i /><i /><i /></div><div className="art-tiles"><i /><i /><i /></div></div></div><span className="project-number">0{index + 1}</span></div>
+            <div className="project-art" aria-hidden="true"><div className="art-window-parallax" data-parallax data-parallax-speed="22"><div className="art-window"><div className="art-window-bar"><i /><i /><i /><span>{['Storefront', 'Property search', 'Learning space', 'Farmers market', 'Property tools', 'Wellbeing'][index]}</span></div><div className="art-window-body"><b>{['Find what you need.', 'A place to call home.', 'Learn by doing.', 'From farm to table.', 'Manage with clarity.', 'Care that connects.'][index]}</b><div className="art-lines"><i /><i /><i /></div><div className="art-tiles"><i /><i /><i /></div></div></div></div><span className="project-number">0{index + 1}</span></div>
             <div className="project-meta"><div><span className="project-category">{project.category === 'web' ? 'Web experience' : 'Product engineering'}</span><h3>{project.title}</h3></div><a href={project.link === '#' ? undefined : project.link} aria-label={`Open ${project.title}`} aria-disabled={project.link === '#'} target={project.link === '#' ? undefined : '_blank'} rel="noreferrer" className="project-open"><ArrowUpRight size={18} /></a></div>
             <p className="project-description">{project.shortDesc}</p>
             <div className="project-stack">{project.stack.slice(0, 3).map((item) => <span key={item}>{item}</span>)}</div>

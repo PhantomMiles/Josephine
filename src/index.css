@@ -62,7 +62,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .portrait-wrap { justify-self: end; position: relative; width: min(100%, 425px); padding: 18px 20px 28px; }
 .portrait-wrap::before { content: ''; position: absolute; width: 74%; height: 85%; right: 0; top: 0; border: 1px solid #d0d7cc; z-index: 0; }
 .portrait-frame { position: relative; z-index: 1; width: 88%; height: 440px; background: #e5e2d7; overflow: hidden; }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: saturate(.82); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: saturate(.82); transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.12); will-change: transform; }
 .portrait-note { position: absolute; z-index: 2; right: 0; bottom: 67px; width: 212px; display: flex; align-items: center; gap: 12px; padding: 14px 15px; background: #fffefa; border: 1px solid #e0e2d9; box-shadow: 0 8px 28px #28382912; }
 .note-star { color: #66836a; font-size: 23px; }
 .portrait-note div { display: grid; gap: 3px; }
@@ -83,7 +83,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .project-tone-1 .project-art { background: #e9e4dc; }
 .project-tone-2 .project-art { background: #e2eae3; }
 .project-tone-3 .project-art { background: #ece5df; }
-.art-window { width: 84%; min-height: 160px; background: #fffefa; border: 1px solid #e2e2d9; box-shadow: 0 10px 32px #25291f0d; transition: transform .45s cubic-bezier(.7,0,.175,1); }
+.art-window-parallax { width: 84%; transform: translate3d(0, var(--parallax-y, 0px), 0); will-change: transform; }
+.art-window { width: 100%; min-height: 160px; background: #fffefa; border: 1px solid #e2e2d9; box-shadow: 0 10px 32px #25291f0d; transition: transform .45s cubic-bezier(.7,0,.175,1); }
 .project-card:hover .art-window { transform: translateY(-4px); }
 .art-window-bar { height: 22px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #e9e9e1; padding: 0 8px; }
 .art-window-bar i { width: 5px; height: 5px; background: #b5c1b1; border-radius: 50%; }
