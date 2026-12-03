@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Code2, Download, Globe2, Menu, X } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGitAlt, faJs, faNodeJs, faReact, faTailwindCss, faTypescript } from '@fortawesome/free-brands-svg-icons';
+import { ArrowRight, ArrowUpRight, Code2, Database, Download, Globe2, Menu, X } from 'lucide-react';
 import { data } from './utils/data';
 import { InquiryForm, SignIn, Workspace } from './Workspace';
+
+const skillBrands = {
+  React: faReact,
+  'Node.js': faNodeJs,
+  TypeScript: faTypescript,
+  JavaScript: faJs,
+  'Tailwind CSS': faTailwindCss,
+  Git: faGitAlt,
+};
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,7 +69,7 @@ function Portfolio() {
   }, []);
   return <div className="portfolio-shell">
     <header className="site-nav wrap">
-      <a href="#top" className="wordmark" aria-label="Josephine Elonye home"><span className="wordmark-mark">J</span><span>Josephine Elonye</span></a>
+      <a href="#top" className="wordmark" aria-label="Ifunanyachukwu Benedicta Josephine Elonye home"><span className="wordmark-mark"><img src="/josephine-mark.png" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Benedicta<br />Josephine Elonye</span></a>
       <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
         <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
@@ -72,9 +83,9 @@ function Portfolio() {
     <main id="top">
       <section className="hero wrap">
         <div className="hero-copy" data-reveal>
-          <div className="availability"><span className="availability-dot" /> Enugu, Nigeria <span className="availability-divider">/</span> Open to select projects</div>
           <h1>I build digital products that feel <em>clear, capable, and human.</em></h1>
           <p className="hero-intro">I’m Josephine, a software engineer focused on thoughtful frontend experiences and full-stack web products.</p>
+          <div className="availability"><span className="availability-dot" /> Enugu, Nigeria <span className="availability-divider">/</span> Open to select projects</div>
           <div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <ArrowRight size={16} /></a><a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={15} /></a></div>
           <div className="hero-footnote"><span>PRODUCT THINKING</span><span>INTERFACE DESIGN</span><span>FRONTEND ENGINEERING</span></div>
         </div>
@@ -114,7 +125,7 @@ function Portfolio() {
             ['03', 'Full-stack delivery', 'Connected web products, APIs, and data flows built around the real workflow.'],
           ].map(([number, title, copy]) => <article className="service-row" data-reveal key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight size={18} /></article>)}
         </div>
-        <div className="toolkit"><span className="kicker">Tools I work with</span><div>{data.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div>
+        <div className="toolkit"><span className="kicker">Tools I work with</span><div>{data.skills.map((skill) => <span className="toolkit-skill" key={skill}>{skillBrands[skill] ? <FontAwesomeIcon icon={skillBrands[skill]} aria-hidden="true" /> : skill === 'Prisma' ? <Database aria-hidden="true" /> : <span className="toolkit-next-mark" aria-hidden="true">N</span>}{skill}</span>)}</div></div>
       </section>
 
       <section className="experience-section">
@@ -137,7 +148,7 @@ function Portfolio() {
 
       <section id="contact" className="contact-section wrap section-pad" data-reveal><p className="kicker">Have something in mind?</p><h2>Let’s make it<br /><em>useful and well made.</em></h2><p className="contact-copy">Tell me what you’re working on and what a good outcome looks like.</p><div className="contact-grid"><InquiryForm /><a className="social-link" href="https://github.com/PhantomMiles" target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub <ArrowUpRight size={14} /></a></div></section>
     </main>
-    <footer className="site-footer wrap"><a href="#top" className="wordmark"><span className="wordmark-mark">J</span><span>Josephine Elonye</span></a><span>© {new Date().getFullYear()} Josephine Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a></div></footer>
+    <footer className="site-footer wrap"><a href="#top" className="wordmark" aria-label="Ifunanyachukwu Benedicta Josephine Elonye home"><span className="wordmark-mark"><img src="/josephine-mark.png" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Benedicta<br />Josephine Elonye</span></a><span>© {new Date().getFullYear()} Josephine Elonye</span><div><a href="mailto:hello@josephineelonye.dev">Email</a></div></footer>
   </div>;
 }
 

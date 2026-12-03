@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -18,7 +18,7 @@
   --green-dark: #14243a;
   --mint: #172335;
   --serif: 'Lato', 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --mono: 'Lato', 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -546,3 +546,35 @@ body { background: #0b0f14; color: #e9edf4; }
 .dashboard-shell .toast { background: #172334; border-color: #344b68; color: #d3e0f3; }
 .dashboard-shell .icon-button, .dashboard-shell .row-action { color: #b9c8dc; border-color: #2a3a4f; background: #151f2c; }
 .agenda-day > span b { color: #dbe4f1; font-family: 'Lato', sans-serif; }
+
+/* Portfolio refinements: portrait, wordmark, and readable microcopy */
+.wordmark { gap: 10px; }
+.wordmark-mark { flex: 0 0 auto; width: 42px; height: 42px; overflow: hidden; border: 1px solid #3b4b63; border-radius: 50%; background: #101723; }
+.wordmark-mark img { display: block; width: 138%; height: 138%; object-fit: contain; }
+.wordmark-name { color: #e9edf4; font-family: 'Lato', 'Segoe UI', sans-serif; font-size: 10px; font-weight: 700; line-height: 1.25; letter-spacing: .01em; }
+.hero-copy h1, .hero-copy .hero-intro { text-align: justify; text-align-last: left; }
+.hero-copy h1 { font-family: 'Lato', 'Segoe UI', sans-serif; font-weight: 700; }
+.hero-copy h1 em { font-style: normal; font-weight: 900; }
+.hero-copy .hero-intro { max-width: 540px; }
+.hero-copy .availability { width: fit-content; margin-top: 17px; border: 1px solid #283b56; border-radius: 999px; padding: 8px 11px; color: #b5c5dc; font-family: 'Lato', 'Segoe UI', sans-serif; font-size: 11px; }
+.hero-copy .availability-divider { color: #7084a2; }
+.portrait-wrap { width: min(100%, 470px); height: 550px; padding: 0; }
+.portrait-wrap::before { display: none; }
+.portrait-frame { position: absolute; top: -3%; right: -3%; width: 100%; height: 103%; background: transparent; overflow: visible; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: none; transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.06); }
+.toolkit > div .toolkit-skill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #33445a; border-radius: 4px; color: #c4d0e1; font-family: 'Lato', 'Segoe UI', sans-serif; font-size: 11px; }
+.toolkit-skill > svg, .toolkit-skill > .svg-inline--fa { width: 15px; height: 15px; color: #9fbbe4; }
+.toolkit-skill > .toolkit-next-mark { display: inline-grid; width: 15px; height: 15px; place-items: center; padding: 0; border: 1px solid #9fbbe4; border-radius: 2px; color: #dce7f5; font-size: 9px; font-weight: 900; }
+.site-footer .wordmark-mark { width: 34px; height: 34px; }
+.site-footer .wordmark-name { font-size: 9px; }
+
+@media (max-width: 1050px) {
+  .portrait-wrap { width: min(100%, 430px); height: 480px; }
+}
+@media (max-width: 760px) {
+  .hero-copy h1, .hero-copy .hero-intro { text-align: justify; }
+  .portrait-wrap { width: min(100%, 390px); height: 420px; justify-self: center; }
+  .portrait-frame { top: 0; right: -2%; width: 100%; height: 100%; }
+  .wordmark-mark { width: 36px; height: 36px; }
+  .wordmark-name { font-size: 9px; }
+}
