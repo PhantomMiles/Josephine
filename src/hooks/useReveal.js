@@ -26,8 +26,7 @@ export const useReveal = (threshold = 0.1, margin = "0px") => {
     return () => {
       observer.unobserve(el);
     };
-    // 4. Leave array empty if these values don't dynamically change mid-lifecycle
-  }, []); 
+  }, [margin, threshold]);
 
   return [ref, isVisible];
 };
