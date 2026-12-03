@@ -681,3 +681,4 @@ html, body { background: #f8f7f2; color: #16263f; }
 .dashboard-shell .modal-backdrop { background: #111e32a6; }
 .dashboard-shell .toast { background: #fffefa; border-color: #d9e0e9; color: #233b60; }
 .dashboard-shell .modal-form input, .dashboard-shell .topbar-search { color: #16263f; background: #fffefa; border-color: #cfd9e6; }
+.wordmark-name { color: #16263f; }
