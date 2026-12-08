@@ -113,6 +113,35 @@ function Portfolio() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const targets = [
+      ...document.querySelectorAll('.project-card'),
+      ...document.querySelectorAll('.portrait-wrap'),
+    ];
+    const onPointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      const element = event.currentTarget;
+      const bounds = element.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      element.style.setProperty('--portrait-tilt-x', `${((0.5 - y) * 5).toFixed(2)}deg`);
+      element.style.setProperty('--portrait-tilt-y', `${((x - 0.5) * 8).toFixed(2)}deg`);
+      element.style.setProperty('--project-tilt-x', `${((0.5 - y) * 5).toFixed(2)}deg`);
+      element.style.setProperty('--project-tilt-y', `${((x - 0.5) * 7).toFixed(2)}deg`);
+    };
+    const onPointerLeave = (event) => {
+      ['--portrait-tilt-x', '--portrait-tilt-y', '--project-tilt-x', '--project-tilt-y'].forEach((property) => event.currentTarget.style.setProperty(property, '0deg'));
+    };
+    targets.forEach((target) => {
+      target.addEventListener('pointermove', onPointerMove);
+      target.addEventListener('pointerleave', onPointerLeave);
+    });
+    return () => targets.forEach((target) => {
+      target.removeEventListener('pointermove', onPointerMove);
+      target.removeEventListener('pointerleave', onPointerLeave);
+    });
+  }, []);
   return <div className="portfolio-shell">
     <header className="site-nav wrap">
       <a href="#top" className="wordmark" aria-label="Ifunanyachukwu Elonye home"><span className="wordmark-mark"><img src="/ifelonye-mark.svg" alt="" /></span><span className="wordmark-name">Ifunanyachukwu Elonye</span></a>
@@ -138,6 +167,20 @@ function Portfolio() {
           </div>
         </div>
         <div className="portrait-wrap" data-reveal>
+          <div className="portrait-orbit" aria-hidden="true"><svg viewBox="0 0 520 620" focusable="false">
+            <defs>
+              <linearGradient id="orbit-metal" x1="76" y1="540" x2="444" y2="82" gradientUnits="userSpaceOnUse"><stop stopColor="#7393c2" stopOpacity=".18" /><stop offset=".48" stopColor="#8faedb" stopOpacity=".78" /><stop offset="1" stopColor="#d6e4f6" stopOpacity=".2" /></linearGradient>
+              <radialGradient id="orbit-glow"><stop stopColor="#b9d0f2" /><stop offset="1" stopColor="#688bbd" stopOpacity=".05" /></radialGradient>
+              <filter id="orbit-soft-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" /></filter>
+            </defs>
+            <ellipse cx="260" cy="310" rx="177" ry="258" transform="rotate(-22 260 310)" stroke="url(#orbit-metal)" strokeWidth="1.4" />
+            <ellipse cx="260" cy="310" rx="145" ry="235" transform="rotate(27 260 310)" stroke="url(#orbit-metal)" strokeOpacity=".48" strokeWidth="1" />
+            <path d="M82 385c32-94 88-176 172-233 50-34 102-51 159-53" stroke="url(#orbit-metal)" strokeOpacity=".52" strokeWidth="1" />
+            <circle cx="108" cy="420" r="20" fill="url(#orbit-glow)" filter="url(#orbit-soft-glow)" opacity=".52" />
+            <circle cx="108" cy="420" r="5.5" fill="url(#orbit-glow)" />
+            <circle cx="421" cy="116" r="4" fill="#b6cceb" />
+            <circle cx="407" cy="510" r="2.5" fill="#7f9fcf" />
+          </svg></div>
           <div className="portrait-frame"><img data-parallax data-parallax-speed="36" src="/josephine-cutout.png" alt="Josephine Elonye" /></div>
         </div>
       </section>
