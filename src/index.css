@@ -686,3 +686,6 @@ html, body { background: #f8f7f2; color: #16263f; }
 .back-to-top:hover { background: #f8f7f2; color: #16263f; transform: translateY(-2px); }
 @keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 760px) { .back-to-top { right: 17px; bottom: 17px; min-height: 42px; padding-inline: 13px; } }
+.motion-ready .project-card .project-art { clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.2,.75,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.motion-ready .project-card.is-visible .project-art { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .motion-ready .project-card .project-art { clip-path: none; transition: none; } }
